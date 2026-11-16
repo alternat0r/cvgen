@@ -1,0 +1,22 @@
+{
+  "name": "cv-gen",
+  "version": "0.25.0",
+  "private": true,
+  "description": "Responsive resume and CV generator with PDF export and shareable online links.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test test/",
+    "plan": "node server/plan-cli.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.11.1",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.2",
+    "puppeteer": "^24.43.1"
+  }
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>CV Gen – Admin</title>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/app.css">
+  <style>
+    body { display: block; height: auto; overflow: auto; }
+    main { max-width: 1000px; margin: 0 auto; padding: 24px 16px 64px; }
+    .admin-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .totals { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0; }
+    .total { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 18px; min-width: 120px; }
+    .total strong { display: block; font-size: 24px; }
+    .search { display: flex; gap: 8px; margin-bottom: 12px; }
+    .search input { flex: 1; padding: 9px 10px; font: inherit; color: var(--ink); background: var(--field-bg); border: 1px solid var(--field-border); border-radius: 8px; }
+    .table-wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+    .tag { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 12px; font-weight: 600; background: var(--subtle); }
+    .tag-premium { background: var(--selected-bg); color: var(--selected-text); }
+    .tag-banned { color: var(--danger); border: 1px solid var(--danger-border); background: transparent; }
+    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .row-actions .btn { padding: 4px 10px; font-size: 13px; }
+    .muted { color: var(--muted); }
+    h2 { margin: 24px 0 8px; font-size: 18px; }
+    caption { text-align: left; padding: 10px 12px; font-size: 13px; }
+    .stats td:not(:first-child), .stats th:not(:first-child) { text-align: right; }
+    .bad { color: var(--danger); font-weight: 600; }
+    .pager { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+  </style>
+  <script type="module" src="/admin.js"></script>
+</head>
+<body>
+  <main>
+    <div class="admin-head">
+      <h1>Admin</h1>
+      <a class="btn" href="/">Back to the editor</a>
+    </div>
+    <div class="totals" id="totals" aria-live="polite"></div>
+    <h2>Activity</h2>
+    <div class="totals" id="activity"></div>
+    <div class="table-wrap stats"><table>
+      <caption class="muted">Per day (UTC), most recent first. “Busy” is a PDF refused because the renderer was full; “Errors” are unexpected server errors.</caption>
+      <thead><tr><th>Day</th><th>New accounts</th><th>PDFs</th><th>Links made</th><th>Busy</th><th>Errors</th></tr></thead>
+      <tbody id="stats-rows"></tbody>
+    </table></div>
+    <h2>Accounts</h2>
+    <form class="search" id="search" role="search">
+      <input type="search" id="query" placeholder="Search by email or name" aria-label="Search accounts" maxlength="100">
+      <button class="btn" type="submit">Search</button>
+    </form>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Account</th><th>Plan</th><th>Links</th><th>Joined</th><th>Actions</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div class="pager" id="pager"></div>
+  </main>
+  <div class="toast" id="toast" role="alert" hidden></div>
+</body>
+</html>

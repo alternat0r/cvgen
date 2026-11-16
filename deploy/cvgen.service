@@ -1,0 +1,34 @@
+[Unit]
+Description=CV Gen (cvgen.ly.my)
+After=network.target
+
+[Service]
+User=cvgen
+Group=cvgen
+WorkingDirectory=/opt/cvgen/app
+ExecStart=/opt/cvgen/node/bin/node server/index.js
+EnvironmentFile=/etc/cvgen/cvgen.env
+Environment=NODE_ENV=production
+Environment=HOME=/var/lib/cvgen
+Environment=PUPPETEER_CACHE_DIR=/opt/cvgen/puppeteer
+Restart=on-failure
+RestartSec=5
+
+# Creates /var/lib/cvgen, which holds the database.
+StateDirectory=cvgen
+StateDirectoryMode=0700
+
+# This server is shared with other sites: if Chrome uses too much, only this
+# service is affected.
+MemoryHigh=500M
+MemoryMax=700M
+OOMScoreAdjust=500
+
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+
+[Install]
+WantedBy=multi-user.target

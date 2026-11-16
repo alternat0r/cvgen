@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV Gen – Resume and CV builder</title>
+  <meta name="description" content="Build a resume or CV in your browser, download it as a PDF or share it with a private link.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#0d274c">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body data-view="edit">
+  <header class="topbar">
+    <a class="brand" href="/"><img src="/brand/cvgen-logo.jpg" alt="CV Gen" width="119" height="40"></a>
+    <div class="segmented" role="group" aria-label="Document type" id="doc-type"></div>
+    <a class="btn about-btn" href="/about" id="about-btn" aria-label="About and privacy policy" title="About and privacy"><span class="about-text">About</span><span class="about-icon" aria-hidden="true">ⓘ</span></a>
+    <button class="icon-btn theme-btn" type="button" id="theme-btn"></button>
+    <div class="actions">
+      <span class="save-state" id="save-state" role="status"></span>
+      <a class="btn" id="sign-in" href="/auth/google" hidden>Sign in<span class="wide-only">&nbsp;with Google</span></a>
+      <button class="btn" type="button" id="account-btn" hidden>Account</button>
+      <button class="btn" type="button" id="share-btn">Get link</button>
+      <button class="btn" type="button" id="export-btn">Export</button>
+      <button class="btn btn-primary" type="button" id="pdf-btn">Download PDF</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <section class="editor" aria-label="Editor">
+      <div class="editor-inner">
+        <div class="profile-bar" id="profile-bar" hidden>
+          <label for="profile-select">Profile</label>
+          <select id="profile-select"></select>
+          <button class="btn" type="button" id="profiles-btn">Manage</button>
+          <button class="btn" type="button" id="collab-btn">Collaborate</button>
+        </div>
+        <div class="editor-intro">
+          <p id="type-hint"></p>
+          <div class="editor-tools">
+            <button class="link-btn" type="button" id="example-btn">Fill with example</button>
+            <button class="link-btn" type="button" id="import-btn">Import Markdown</button>
+            <button class="link-btn" type="button" id="clear-btn">Start over</button>
+          </div>
+        </div>
+        <form id="form" autocomplete="on" novalidate></form>
+        <p class="version" id="version" hidden></p>
+      </div>
+    </section>
+
+    <section class="preview" aria-label="Preview">
+      <div class="preview-meta"><span id="page-count" class="page-count" role="status"></span></div>
+      <div class="preview-stage" id="preview-stage">
+        <div class="preview-page" id="preview-page">
+          <!-- No allow-scripts: resume content can never execute here. -->
+          <iframe id="preview-frame" title="Document preview" sandbox="allow-same-origin" tabindex="-1"></iframe>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="tabbar" aria-label="View">
+    <button type="button" data-view-btn="edit">Edit</button>
+    <button type="button" data-view-btn="preview">Preview</button>
+  </nav>
+
+  <dialog id="share-dialog" class="dialog" aria-labelledby="share-title">
+    <div id="share-content"></div>
+  </dialog>
+
+  <dialog id="import-dialog" class="dialog dialog-wide" aria-labelledby="import-title">
+    <div id="import-content"></div>
+  </dialog>
+
+  <dialog id="export-dialog" class="dialog" aria-labelledby="export-title">
+    <div id="export-content"></div>
+  </dialog>
+
+  <dialog id="upgrade-dialog" class="dialog" aria-labelledby="upgrade-title">
+    <div id="upgrade-content"></div>
+  </dialog>
+
+  <dialog id="profiles-dialog" class="dialog" aria-labelledby="profiles-title">
+    <div id="profiles-content"></div>
+  </dialog>
+
+  <dialog id="collab-dialog" class="dialog" aria-labelledby="collab-title">
+    <div id="collab-content"></div>
+  </dialog>
+
+  <dialog id="invites-dialog" class="dialog" aria-labelledby="invites-title">
+    <div id="invites-content"></div>
+  </dialog>
+
+  <dialog id="account-dialog" class="dialog" aria-labelledby="account-title">
+    <div id="account-content"></div>
+  </dialog>
+
+  <dialog id="conflict-dialog" class="dialog" aria-labelledby="conflict-title">
+    <div id="conflict-content"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="alert" hidden></div>
+</body>
+</html>

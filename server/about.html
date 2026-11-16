@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About and privacy – CV Gen</title>
+  <meta name="description" content="What CV Gen is, and how it handles your information.">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#0d274c">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body class="doc-body">
+  <header class="doc-top">
+    <a class="brand" href="/"><img src="/brand/cvgen-logo.jpg" alt="CV Gen" width="119" height="40"></a>
+    <a class="btn" href="/">Back to the editor</a>
+  </header>
+
+  <main class="doc-page">
+    <nav class="doc-toc" aria-label="On this page">
+      <a href="#about">About</a>
+      <a href="#privacy">Privacy policy</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <section id="about">
+      <h1>About CV Gen</h1>
+      <p>CV Gen is a free resume and CV builder. Fill in a form, watch the document take shape beside it, then download a PDF, share a private link, or export it as Markdown, HTML or plain text.</p>
+      <ul>
+        <li><strong>Resume or CV.</strong> Switch between a short resume and a fuller CV. Nothing you entered is lost when you switch.</li>
+        <li><strong>Templates.</strong> A range of designs, from traditional to creative, with your choice of accent colour and paper size (A4 or US Letter). The preview shows the pages as they will print.</li>
+        <li><strong>Profiles.</strong> Keep a separate document for each kind of role, each with its own details, design and link.</li>
+        <li><strong>Your own sections.</strong> Add sections such as Achievements or Volunteering.</li>
+        <li><strong>Accounts are optional.</strong> Signing in with Google saves your work to an account, so you can carry on from any device.</li>
+      </ul>
+      <p>A Free plan covers the essentials. A Premium plan, with more profiles and templates, custom link addresses and no &ldquo;Made with CV Gen&rdquo; line, is planned. It can't be bought yet.</p>
+      <p class="muted">Version {{VERSION}}</p>
+    </section>
+
+    <section id="privacy">
+      <h1>Privacy policy</h1>
+      <p class="muted">Last updated 14 November 2026.</p>
+
+      <h2>The short version</h2>
+      <ul>
+        <li>You can use CV Gen <strong>without an account</strong>. Your document then stays in your own browser, and nothing is sent to our server until you download a PDF or create a link.</li>
+        <li>We use <strong>no advertising or analytics trackers</strong>, and the site loads no scripts, fonts or images from other companies. We don't sell your information or share it with advertisers.</li>
+        <li>A <strong>link is public</strong> to anyone who has its address, including everything on the document, unless its owner has set a password. Put on it only what you're happy for them to see.</li>
+        <li>You can <strong>delete a link, or your whole account</strong>, whenever you like.</li>
+      </ul>
+
+      <h2>What we handle, and when</h2>
+      <p>Your document holds whatever you choose to type: usually your name, contact details, work and education history, and optionally a photo. That is personal information, so here is exactly where it goes.</p>
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead><tr><th scope="col">When you&hellip;</th><th scope="col">What reaches our server</th><th scope="col">How long we keep it</th></tr></thead>
+          <tbody>
+            <tr><td>Edit without an account</td><td>Nothing. Your work is saved in your browser's own storage.</td><td>In your browser until you clear it or use &ldquo;Start over&rdquo;.</td></tr>
+            <tr><td>Export as Markdown, HTML or text</td><td>Nothing. The file is made in your browser.</td><td>Not applicable.</td></tr>
+            <tr><td>Download a PDF</td><td>The document, so that it can be turned into a PDF.</td><td>Not stored. It is discarded as soon as the PDF has been returned to you.</td></tr>
+            <tr><td>Create a share link</td><td>The document, so that the link can show it.</td><td>Until you delete the link or your account. We also keep a scrambled (hashed) version of its edit key, never the key itself. If you protect the link with a password, we keep only a scrambled, salted version of that too.</td></tr>
+            <tr><td>Sign in with Google</td><td>From Google: your account ID, email address and name.</td><td>Until you delete your account.</td></tr>
+            <tr><td>Edit while signed in</td><td>Your profiles with everything in them, and your favourite templates, saved automatically.</td><td>Until you delete your account.</td></tr>
+            <tr><td>Collaborate on a profile</td><td>The profile is kept on our server as one shared copy that you and the people you invite can open and edit. For each invitation we keep the invited email address, who sent it and when. We also show everyone on a profile each other's name and email address, taken from their Google sign-in.</td><td>Until the owner stops sharing, someone is removed or leaves, an invitation is withdrawn, answered or expires after 30 days, or an account is deleted. Deleting the owner's account deletes the shared copy.</td></tr>
+            <tr><td>Buy Premium</td><td>You pay on Stripe's own page, so your card details go to Stripe and never to us. Stripe tells us that the payment was made, with its reference numbers, the amount, and the account it was for.</td><td>The payment record is kept for our accounts and to give back Premium if you are refunded. Stripe keeps its own records under its own policy.</td></tr>
+            <!--if:contact--><tr><td>Send a message with the contact form</td><td>Your message, and the name and email address if you choose to give them.</td><td>It is passed on to us through Telegram. Our server doesn't keep a copy.</td></tr><!--/if:contact-->
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Signing in with Google</h2>
+      <p>Signing in is optional. We ask Google for your basic profile and email address. We store Google's ID for your account, your email address and your name, and nothing more from Google. We also record which plan your account is on (Free or Premium). We never receive your Google password, and we don't keep your Google profile photo. Google's own privacy policy applies to the sign-in step.</p>
+
+      <h2>Cookies and browser storage</h2>
+      <ul>
+        <li><strong>Sign-in cookie.</strong> Set only when you sign in. It holds a random code that keeps you signed in for 30 days, and only a hashed copy of that code is kept on our server. It can't be read by scripts on the page, and it is only sent with requests to this site. Signing out ends it.</li>
+        <li><strong>A short-lived cookie</strong> that exists for up to 10 minutes while you are being sent to Google and back, to make sure the sign-in is really yours.</li>
+        <li><strong>Link access cookie.</strong> When you open a shared link, you are asked to press an &ldquo;Open&rdquo; button, or to enter a password if the owner set one. A cookie for that one link then keeps it open on your device for 12 hours, so you aren't asked again on every page. Scripts can't read it, it is only sent to that link's address, and it stops working if the owner changes or removes the password.</li>
+        <li><strong>Browser storage.</strong> Your browser keeps your documents, your favourite templates, your light or dark theme choice, a note of when your work was last saved to your account, and, if you created a link without an account, the key that lets you edit or delete it. This stays on your device. Signing out of an account removes your documents and link details from that browser.</li>
+      </ul>
+      <p>We set no advertising, analytics or tracking cookies.</p>
+
+      <h2>How we use your information</h2>
+      <p>Only to provide what you ask for: making your PDFs, showing your links, saving an account's work, keeping you signed in, protecting the service from abuse (for example by limiting how often one network address can make requests; for people without an account, a daily allowance of share links and an hourly allowance of PDF downloads is counted against a scrambled, one-way code made from the network address, never the address itself, and these counts are deleted after a day), and keeping it running, and, if you write to us, reading and answering your message. We don't use your documents for marketing or advertising, and we don't use them to train AI models.</p>
+
+      <h2>Who else is involved</h2>
+      <ul>
+        <li><strong>Google</strong>, if you choose to sign in.</li>
+        <li><strong>Stripe</strong>, if you buy Premium. It takes the payment and sends you a receipt; its own privacy policy applies.</li>
+        <!--if:contact--><li><strong>Telegram</strong>, which delivers contact-form messages to us. Its own privacy policy applies to messages while they pass through it.</li><!--/if:contact-->
+        <li><strong>Our hosting and network providers.</strong> The site runs on a server, and its traffic passes through Cloudflare, which protects and speeds up the site. Like any web host, these services handle network addresses and details of requests (such as the time and the page asked for), and may keep standard logs, in order to deliver the site and block attacks.</li>
+      </ul>
+      <p>We don't sell, rent or trade your personal information. We would disclose it only if the law requires us to.</p>
+
+      <h2>Share links are public</h2>
+      <p>Anyone who has a link can read the page and download its PDF, including your email address and phone number if they are on it. We mark link pages &ldquo;noindex&rdquo; to ask search engines not to list them, but that is a request and not a guarantee, and anyone you give a link to can pass it on.</p>
+      <p>An owner can add a password to a link. Then only people who are given the password can open the page or its PDF, and the owner can change or remove it at any time. The password is something the owner passes on themselves, and we can't show it again, because we only keep a scrambled version. A password protects the page, not what happens afterwards: anyone who has opened it can still copy what they see.</p>
+      <p><strong>Keeping web archives out.</strong> Services such as the Internet Archive's Wayback Machine save copies of web pages, often for good. To keep shared resumes out of them, a link first shows only an &ldquo;Open&rdquo; button, with nothing about the document on it, so an archive that visits the address saves just the button. A person presses it once, and the page opens. In addition, the pages ask search engines and archives not to keep copies, known archiving services and site-copying tools are refused, and links are never listed anywhere. An owner can turn the button off for a link, but it is on by default.</p>
+      <p>This greatly cuts the chance of a document being archived, but it can't be absolute. Some archives ignore requests not to save pages, and anyone who opens a link can save what they see, including by using an archive themselves. If you find a copy of your resume in a web archive, delete the link here and ask that archive to remove it (the Internet Archive takes removal requests by email). You can also <a href="#contact">contact us</a>.</p>
+      <p>Links normally have a random address that can't be guessed. A custom address (such as <code>/r/your-name</code>) is easier to remember and also easier to find by trying names. Updating a link changes what everyone sees. Deleting it takes it offline straight away, though anyone who already saved a copy keeps that copy.</p>
+
+      <h2>Keeping and deleting your information</h2>
+      <ul>
+        <li><strong>Documents in your browser</strong> stay until you clear your browser's data or choose &ldquo;Start over&rdquo;.</li>
+        <li><strong>Links</strong> stay until you delete them. Without an account you can only delete a link from the browser that created it, because that is where its edit key is. If you sign in, your links move into your account and can be managed anywhere.</li>
+        <li><strong>Accounts</strong> stay until you delete them. Choose <em>Account</em>, then <em>Delete account</em>, and your account, saved profiles, links and sign-ins are removed from our database straight away. Copies in server backups, if any, disappear when those backups are replaced.</li>
+        <li><strong>Sign-ins</strong> expire by themselves after 30 days.</li>
+      </ul>
+
+      <h2>Security</h2>
+      <p>Connections to the live site are encrypted (HTTPS). Sign-in codes and link edit keys are stored only as hashes. Share pages run no scripts, and PDFs are made in an isolated browser with scripts and network access switched off. Requests from other websites are refused.</p>
+      <p><strong>Saved documents are not encrypted in our database</strong>, so we protect the database and its backups, but you should know this when deciding what to put in a document. No online service can promise perfect security.</p>
+
+      <h2>Your choices and rights</h2>
+      <p>You can look at everything we hold about you, because it's the document you see in the editor. You can copy it with Export or Download PDF, correct it by editing, and delete it as described above. Depending on where you live, privacy law may give you further rights, such as asking for a copy of your data, for corrections, or for deletion, or objecting to how it's used. To use any of them, <a href="#contact">contact us</a>.</p>
+
+      <h2>Children</h2>
+      <p>CV Gen is a tool for job seekers and isn't aimed at children under 13. If you believe a child has created an account, please contact us and we'll delete it.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>If we change this policy in a way that matters, for example before any payments are taken, we'll update this page and the date at the top.</p>
+    </section>
+
+    <section id="contact">
+      <h1>Contact</h1>
+      <p>Questions about CV Gen or this policy, and requests about your information: {{CONTACT}}</p>
+      <!--if:contact-->
+      <form id="contact-form" class="contact-form" novalidate>
+        <div class="field">
+          <label for="contact-name">Your name <span class="muted">(optional)</span></label>
+          <input id="contact-name" name="name" maxlength="80" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="contact-email">Your email <span class="muted">(optional, only if you'd like a reply)</span></label>
+          <input id="contact-email" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email">
+        </div>
+        <div class="field">
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" rows="6" maxlength="2000" required></textarea>
+          <p class="field-hint" id="contact-count" aria-live="off"></p>
+        </div>
+        <div class="contact-hp" aria-hidden="true">
+          <label>Leave this empty <input name="contact_hp" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <p class="muted">Messages go one way: they reach us, but this form can't send you a reply. Include your email address if you'd like one, and please don't send passwords or other sensitive details.</p>
+        <button class="btn btn-primary" type="submit" id="contact-send">Send message</button>
+        <p id="contact-status" class="contact-status" role="status" aria-live="polite"></p>
+      </form>
+      <script type="module" src="/contact.js"></script>
+      <!--/if:contact-->
+    </section>
+  </main>
+</body>
+</html>
