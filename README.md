@@ -1,6 +1,13 @@
 # CVGen
 
+[![Deploy](https://github.com/alternat0r/cvgen/actions/workflows/pages.yml/badge.svg)](https://github.com/alternat0r/cvgen/actions/workflows/pages.yml)
+[![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
+![Works offline](https://img.shields.io/badge/works-offline-brightgreen.svg)
+![Node 20+](https://img.shields.io/badge/node-%E2%89%A520-339933.svg)
+
 A resume and CV builder. Fill in a form, watch a live preview, then save a PDF.
+
+![CVGen editor with a live resume preview](docs/screenshot.png)
 
 **Use it online:** https://alternat0r.github.io/cvgen/
 
