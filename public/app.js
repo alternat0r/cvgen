@@ -2829,6 +2829,36 @@ function replaceDraft(next) {
   renderForm();
 }
 
+/**
+ * Shows the About page in a dialog. Its text stays in one place (the page itself), which is fetched the first time.
+ * The button is still a normal link, so opening it in a new tab works, and it's the fallback if loading fails.
+ */
+async function openAbout(event) {
+  if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  const href = event.currentTarget.getAttribute('href');
+  const content = $('about-content');
+  if (!content.hasChildNodes()) {
+    try {
+      const response = await fetch(href);
+      if (!response.ok) throw new Error();
+      const page = new DOMParser().parseFromString(await response.text(), 'text/html').querySelector('.doc-page');
+      if (content.hasChildNodes()) return; // pressed twice while loading
+      for (const script of page.querySelectorAll('script')) script.remove();
+      content.append(document.adoptNode(page));
+      // Only the server's page has the contact form. Its script looks for the form, so it loads after it's here.
+      if (page.querySelector('#contact-form')) await import('/contact.js');
+    } catch {
+      location.href = href;
+      return;
+    }
+  }
+  const dialog = $('about-dialog');
+  if (dialog.open) return;
+  dialog.showModal();
+  dialog.scrollTop = 0;
+}
+
 async function connect() {
   if (STATIC) return;
   try {
@@ -2857,6 +2887,15 @@ async function start() {
     button.addEventListener('click', () => setView(button.dataset.viewBtn));
   });
   $('form').addEventListener('submit', (event) => event.preventDefault());
+  $('about-btn').addEventListener('click', openAbout);
+  $('about-close').addEventListener('click', () => $('about-dialog').close());
+  // Links within the dialog scroll it, without changing the address.
+  $('about-content').addEventListener('click', (event) => {
+    const anchor = event.target.closest('a[href^="#"]');
+    if (!anchor) return;
+    event.preventDefault();
+    $('about-content').querySelector(anchor.getAttribute('href'))?.scrollIntoView();
+  });
 
   // Leaving for Google, or closing the tab, mustn't lose the last few keystrokes.
   // Only when something is unsaved: an idle old tab must not overwrite a newer draft.

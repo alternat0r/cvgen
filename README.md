@@ -2,6 +2,23 @@
 
 A resume and CV builder. Fill in a form, watch a live preview, then save a PDF.
 
+**Use it online:** https://alternat0r.github.io/cvgen/
+
+## Offline and private
+
+The GitHub Pages version works offline, and **everything you enter is saved only in your own browser**.
+
+- After your first visit it opens without a connection, and you can install it as an app.
+- No account, and nothing you type is uploaded. PDFs and exports are made on your device.
+- No advertising or analytics, and nothing is loaded from other companies.
+- GitHub hosts the site, so it sees your network address when the app is downloaded or updated.
+- Clearing the site's data in your browser **deletes your documents**. Use Export to keep a copy.
+- Browser storage is shared with other sites under the same `github.io` account address.
+
+The self-hosted [server version](#server-version) is different: it can send and store your data on the server. See its privacy policy at `/about`.
+
+## Features
+
 - Resume or CV, 18 templates, A4 or US Letter
 - Multiple profiles, custom sections, drag to reorder
 - Import from Markdown; export to Markdown, HTML or plain text
@@ -77,3 +94,7 @@ Hosting needs a persistent disk and enough memory for Chrome. The database is no
 - **New template:** add it to `TEMPLATES` in `shared/schema.js` and a `.tpl-<id>` block to `shared/resume.css`.
 - **New logo:** replace `logo.jpg` and run `python scripts/make-branding.py` (needs Pillow).
 - **Privacy text:** `server/about.html` and `static/about.html`. Keep both in step with the code.
+
+## License
+
+[GNU General Public License v3.0](LICENSE)
