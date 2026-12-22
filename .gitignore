@@ -3,4 +3,10 @@ data/
 *.log
 .env
 notes.txt
-deploy/cvgen.env
+dist/
+
+# Kept on this computer only.
+deploy/
+deploy.bat
+start.bat
+stop.bat

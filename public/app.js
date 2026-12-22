@@ -46,6 +46,9 @@ const SYNC_KEY = 'cvgen.sync.v1';
 const SYNC_DELAY_MS = 1500;
 const SYNC_RETRY_MS = 15_000;
 const PX_PER_MM = 96 / 25.4;
+// Set in the GitHub Pages build (scripts/build-static.mjs) to the version. There is no server: no accounts, links or
+// payments, so everything is unlocked and the browser's print dialog makes the PDF.
+const STATIC = document.documentElement.dataset.static;
 
 const $ = (id) => document.getElementById(id);
 
@@ -143,7 +146,7 @@ let account = null; // { id, email, name, plan, planExpiresAt } while signed in
 let upgradeUrl = null; // where “Upgrade” leads, if Premium is sold somewhere other than here
 let payments = null; // { price } when Premium can be bought in the editor (through Stripe)
 // What the current plan includes. The server enforces all of it, so this only decides what to show.
-const plan = () => PLANS[account?.plan] ?? PLANS.free;
+const plan = () => (STATIC ? PLANS.premium : (PLANS[account?.plan] ?? PLANS.free));
 let serverLinks = []; // every link the account owns
 let otherLinks = []; // the ones that belong to no profile here
 let sync = readJson(SYNC_KEY); // { userId, revision, dirty }: this browser's last save to an account
@@ -1035,7 +1038,7 @@ function reportError(error) {
 function renderProfileBar() {
   // Profiles belong to an account. Signed out, the bar stays out of the way, unless this browser already holds
   // several (made before this rule), which would otherwise be out of reach.
-  $('profile-bar').hidden = !account && profiles.length <= 1;
+  $('profile-bar').hidden = !STATIC && !account && profiles.length <= 1;
   const select = $('profile-select');
   select.replaceChildren(...profiles.map((p) => el('option', { value: p.id, selected: p.id === activeId }, p.sharedId ? `${profileLabel(p)} 👥` : profileLabel(p))));
   select.value = activeId;
@@ -1130,8 +1133,8 @@ function renderProfilesDialog() {
   const dialog = $('profiles-dialog');
   $('profiles-content').replaceChildren(
     el('h2', { id: 'profiles-title' }, 'Your profiles'),
-    el('p', { className: 'muted' }, 'Keep a separate resume or CV for each kind of role. Each profile has its own details, design and link.'),
-    el('p', { className: 'muted' }, `${ownedProfiles().length} of ${plan().maxProfiles} profiles on the ${plan().label} plan.${profiles.length > ownedProfiles().length ? ' Profiles other people own aren’t counted.' : ''}`),
+    el('p', { className: 'muted' }, `Keep a separate resume or CV for each kind of role. Each profile has its own details${STATIC ? ' and design' : ', design and link'}.`),
+    STATIC ? '' : el('p', { className: 'muted' }, `${ownedProfiles().length} of ${plan().maxProfiles} profiles on the ${plan().label} plan.${profiles.length > ownedProfiles().length ? ' Profiles other people own aren’t counted.' : ''}`),
     el(
       'ul',
       { className: 'profile-list' },
@@ -2146,7 +2149,35 @@ function renderAccountDialog() {
   );
 }
 
+/** Without a server, the PDF comes from the browser's print dialog, using the same page the server would render. */
+function printDocument() {
+  if (!resumeCss) {
+    toast('The page is still loading. Try again in a moment.');
+    return;
+  }
+  $('print-frame')?.remove();
+  const current = normalizeResume(resume);
+  const target = el('iframe', { id: 'print-frame', className: 'print-frame', title: 'Printing', tabIndex: -1, ariaHidden: 'true' });
+  target.setAttribute('sandbox', 'allow-same-origin allow-modals'); // no scripts; modals are needed to print
+  target.addEventListener('load', () => {
+    const title = document.title;
+    document.title = documentTitle(current); // the suggested file name
+    target.contentWindow.focus();
+    target.contentWindow.print();
+    setTimeout(() => {
+      document.title = title;
+    }, 1000);
+  }, { once: true });
+  target.srcdoc = renderResumeDocument(current, { css: resumeCss });
+  toast('Choose “Save as PDF”, and turn off “Headers and footers”.');
+  document.body.append(target);
+}
+
 async function downloadPdf() {
+  if (STATIC) {
+    printDocument();
+    return;
+  }
   const button = $('pdf-btn');
   const label = button.textContent;
   button.disabled = true;
@@ -2186,7 +2217,7 @@ Engineer who likes small teams.
 /** Brings in a resume or CV written in Markdown, pasted as text. It's read here in the browser, and nothing is uploaded. */
 function renderImport() {
   const dialog = $('import-dialog');
-  const canAddProfile = Boolean(account) || profiles.length > 1;
+  const canAddProfile = Boolean(STATIC || account) || profiles.length > 1;
   const roomForProfile = profiles.length < plan().maxProfiles;
   const hasWork = hasContent(resume);
   let parsed = null;
@@ -2799,6 +2830,7 @@ function replaceDraft(next) {
 }
 
 async function connect() {
+  if (STATIC) return;
   try {
     await connectAccount();
   } catch {
@@ -2812,7 +2844,7 @@ async function start() {
   renderProfileBar();
   $('profile-select').addEventListener('change', (event) => switchProfile(event.target.value));
   $('collab-btn').addEventListener('click', openCollab);
-  setInterval(pollShared, SHARED_POLL_MS);
+  if (!STATIC) setInterval(pollShared, SHARED_POLL_MS);
   $('profiles-btn').addEventListener('click', () => {
     renderProfilesDialog();
     $('profiles-dialog').showModal();
@@ -2860,13 +2892,17 @@ async function start() {
     if (premiumResult === 'thanks') waitForPremium();
     else if (premiumResult === 'cancelled') toast('Payment cancelled. You haven’t been charged.');
   });
-  fetch('/api/version')
-    .then((r) => r.json())
-    .then(({ version }) => {
-      $('version').textContent = `CV Gen v${version}`;
-      $('version').hidden = false;
-    })
-    .catch(() => {});
+  const showVersion = (version) => {
+    $('version').textContent = `CV Gen v${version}`;
+    $('version').hidden = false;
+  };
+  if (STATIC) showVersion(STATIC);
+  else {
+    fetch('/api/version')
+      .then((r) => r.json())
+      .then(({ version }) => showVersion(version))
+      .catch(() => {});
+  }
 
   $('pdf-btn').addEventListener('click', downloadPdf);
   $('share-btn').addEventListener('click', () => {
@@ -2891,7 +2927,7 @@ async function start() {
     replaceDraft(normalizeResume({ ...EXAMPLE, docType: resume.docType, settings: resume.settings }));
   });
   $('clear-btn').addEventListener('click', () => {
-    if (hasContent(resume) && !confirm('Clear everything you’ve entered? Any existing link stays online until you delete it.')) return;
+    if (hasContent(resume) && !confirm(`Clear everything you’ve entered?${STATIC ? '' : ' Any existing link stays online until you delete it.'}`)) return;
     const fresh = emptyResume();
     fresh.docType = resume.docType;
     fresh.settings = resume.settings;

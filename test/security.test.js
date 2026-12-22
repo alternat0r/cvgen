@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { after, before, test } from 'node:test';
 import { createApp } from '../server/app.js';
 import { createStore } from '../server/store.js';
@@ -139,7 +139,7 @@ test('importing hostile Markdown finishes quickly instead of freezing the page',
   }
 });
 
-test('the files that hold secrets are never part of what is uploaded in a deploy', () => {
+test('the files that hold secrets are never part of what is uploaded in a deploy', { skip: !existsSync(new URL('../deploy/deploy.sh', import.meta.url)) && 'deploy/ is not in this copy' }, () => {
   const deploy = readFileSync(new URL('../deploy/deploy.sh', import.meta.url), 'utf8');
   for (const excluded of ['--exclude=.env', '--exclude=data', '--exclude=./deploy/cvgen.env', '--exclude=node_modules']) assert.ok(deploy.includes(excluded), excluded);
 });

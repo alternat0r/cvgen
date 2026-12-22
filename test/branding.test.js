@@ -108,7 +108,7 @@ test('/favicon.ico works for anything that asks for it without reading the page,
   assert.match(res.headers.get('content-type'), /icon/);
 });
 
-test('the large original artwork is kept out of what is uploaded to the server', () => {
+test('the large original artwork is kept out of what is uploaded to the server', { skip: !existsSync(new URL('../deploy/deploy.sh', import.meta.url)) && 'deploy/ is not in this copy' }, () => {
   const deploy = readFileSync(file('deploy/deploy.sh'), 'utf8');
   assert.ok(deploy.includes('--exclude=./logo.jpg'));
   assert.ok(!deploy.includes('\r'), 'no stray carriage returns that an editor could strip');

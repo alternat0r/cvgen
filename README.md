@@ -17,6 +17,16 @@ On Windows you can double-click `start.bat` and `stop.bat` instead. `start.bat` 
 
 `npm install` also downloads a copy of Chrome, which is used to make PDFs. `puppeteer` is held at v24 and `better-sqlite3` at v12 because their newest major versions require Node 22; both can be upgraded once you move to Node 22.
 
+## Static version (GitHub Pages)
+
+`npm run build:static` writes a copy of the editor that needs no server into `dist/`. It works offline after the first visit and can be installed as an app. Pushing to `main` publishes it through `.github/workflows/pages.yml`; turn that on once under **Settings → Pages → Source → GitHub Actions**. Only the files named in `scripts/build-static.mjs` are published.
+
+GitHub Pages can't run the server, so this version has no share links, sign-in, collaboration, payments or contact form. Every template and up to 20 profiles are available, and PDFs are saved through the browser's print dialog (choose "Save as PDF" and turn off "Headers and footers"). Its About page is `static/about.html`.
+
+To try it locally, serve `dist/` with any static web server, for example `python -m http.server -d dist 8080`.
+
+`start.bat`, `stop.bat`, `deploy.bat` and `deploy/`, mentioned below, are kept out of the repository.
+
 ## Logo and favicon
 
 The artwork is `logo.jpg` in the project folder (a wide wordmark with the icon on its left). It is only the source: it is kept out of what `deploy.bat` uploads, and the site uses small files made from it, in `public/brand/` and `public/` (the header logo, the favicons in 16, 32 and 48 px, and the icons for phones). The logo is the link home in the editor and on the About page, and each page declares the icons and a matching browser theme colour (`#0d274c`).

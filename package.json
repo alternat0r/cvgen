@@ -11,6 +11,7 @@
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",
     "test": "node --test test/",
+    "build:static": "node scripts/build-static.mjs",
     "plan": "node server/plan-cli.js"
   },
   "dependencies": {

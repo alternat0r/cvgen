@@ -425,3 +425,6 @@ a { color: var(--brand-text); }
 
 .archive-switch { margin: 4px 0 12px; }
 .archive-switch input:disabled + span { opacity: 0.75; }
+
+/* The page handed to the print dialog: laid out at paper size, but off screen. */
+.print-frame { position: fixed; left: -10000px; top: 0; width: 210mm; height: 297mm; border: 0; }
